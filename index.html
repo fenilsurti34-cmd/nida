@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NIDANA by JUPITER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --color-bg-alabaster: #FCFBF8;
+        --color-bg-parchment: #F0EAD6;
+        --color-text-charcoal: #36454F;
+        --color-text-charcoal-light: #5E6973;
+        --color-accent-teal: #008080;
+        --color-accent-amber: #FFBF00;
+        --color-action-yes: #2E8B57;
+        --color-action-no: #C04000;
+        --shadow-soft: 0px 4px 12px rgba(54, 69, 79, 0.08), 0px 2px 4px rgba(54, 69, 79, 0.05);
+        --shadow-inset: inset 0px 2px 4px rgba(54, 69, 79, 0.04);
+      }
+
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--color-bg-alabaster);
+        background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW17e3t1dXWBgYGHh4d5eXlzc3OLi4ubm5uVlZWPj4+NjY19fX2JiYl/f39ra2uRkZGZmZlpaWmXl5dvb29xcXGTk5NnZ2c8TV1mAAAAG3RSTlNAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEAvEOwtAAAAYklEQVRIx+3MyQnAIBAD0VT2dO3ad/r/TtuRIO3SJbw/PTzEv1I0YdaA4Ac5voPfPgO8MAcI6IHBjO0kPInoS5ImssVZQoWWHrJClWRpFpJdpKggHyOFoCNRAUjSSnsoESeiAc4LCqA+izCa4QAAAS5JVBJ6/gAAAABJRU5ErkJggg==');
+        background-blend-mode: overlay;
+        background-color: #fcfbf8;
+
+        color: var(--color-text-charcoal-light);
+        overflow: hidden;
+      }
+
+      h1, h2, h3, h4, h5, h6 {
+        font-family: 'Lora', serif;
+        font-weight: 600;
+        color: var(--color-text-charcoal);
+      }
+      
+      .main-container {
+        background-color: rgba(252, 251, 248, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 1.5rem;
+        border: 1px solid rgba(54, 69, 79, 0.1);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+
+      .card {
+        background-color: var(--color-bg-parchment);
+        border-radius: 1rem;
+        box-shadow: var(--shadow-soft);
+        border: 1px solid rgba(54, 69, 79, 0.05);
+      }
+
+      .input-styled {
+        background-color: var(--color-bg-alabaster);
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        color: var(--color-text-charcoal);
+        box-shadow: var(--shadow-inset);
+        transition: all 0.2s ease-in-out;
+      }
+      .input-styled::placeholder {
+        color: var(--color-text-charcoal-light);
+        opacity: 0.7;
+      }
+      .input-styled:focus {
+        outline: none;
+        border-color: var(--color-accent-teal);
+        box-shadow: 0 0 0 3px rgba(0, 128, 128, 0.2);
+      }
+      
+      textarea.input-styled {
+        min-height: 100px;
+        resize-y: vertical;
+      }
+      
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background-color: var(--color-bg-parchment);
+        border-radius: 20px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background-color: #E0DACC;
+      }
+
+      @keyframes fade-in {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      
+      @keyframes unfurl {
+        0% { transform: scaleY(0); opacity: 0; }
+        100% { transform: scaleY(1); opacity: 1; }
+      }
+
+      .animate-fade-in {
+        animation: fade-in 0.5s ease-in-out forwards;
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+      .animate-unfurl {
+        transform-origin: top;
+        animation: unfurl 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      }
+
+    </style>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'bg-alabaster': 'var(--color-bg-alabaster)',
+              'bg-parchment': 'var(--color-bg-parchment)',
+              'text-charcoal': 'var(--color-text-charcoal)',
+              'text-charcoal-light': 'var(--color-text-charcoal-light)',
+              'accent-teal': 'var(--color-accent-teal)',
+              'accent-amber': 'var(--color-accent-amber)',
+              'action-yes': 'var(--color-action-yes)',
+              'action-no': 'var(--color-action-no)',
+            },
+            fontFamily: {
+              'serif': ['Lora', 'serif'],
+              'sans': ['Inter', 'sans-serif'],
+            },
+            boxShadow: {
+              'soft': 'var(--shadow-soft)',
+              'inset': 'var(--shadow-inset)',
+            }
+          }
+        }
+      }
+    </script>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.29.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
